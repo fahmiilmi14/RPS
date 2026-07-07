@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@700;800&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  
+  --bg-color: #f5f5f4; /* Warm light gray */
+  --border-color: #1a1a1a;
+  --text-color: #1a1a1a;
+  --card-bg: #ffffff;
+  
+  /* Neo-Brutalist Colors */
+  --color-rock: #fef08a; /* Pastel Yellow */
+  --color-scissor: #fecdd3; /* Pastel Rose */
+  --color-paper: #bfdbfe; /* Pastel Blue */
+  --color-player: #ddd6fe; /* Pastel Purple */
+  --color-computer: #fed7aa; /* Pastel Orange */
+  --color-winner: #a7f3d0; /* Pastel Emerald */
+  
+  --thick-border: 3px solid var(--border-color);
+  --shadow-neo: 6px 6px 0px var(--border-color);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  background-image: radial-gradient(var(--border-color) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  max-width: 580px;
+  margin: 20px;
+  box-sizing: border-box;
+}

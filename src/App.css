@@ -1,0 +1,250 @@
+/* App.css - Neo-Brutalist Rock Paper Scissors */
+
+#root {
+  background: var(--card-bg);
+  border: var(--thick-border);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: var(--shadow-neo);
+  display: grid;
+  grid-template-areas:
+    "title title"
+    "choices choices"
+    "divider divider"
+    "results-title results-title"
+    "player computer"
+    "winner winner";
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Title Styling */
+#root > h1 {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin: 0 0 10px 0;
+  text-align: center;
+  color: var(--text-color);
+  text-shadow: 2px 2px 0px #e2e8f0;
+}
+
+/* Choices Container */
+#root > div {
+  grid-area: choices;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Choice Buttons */
+#root > div > button {
+  flex: 1;
+  max-width: 130px;
+  aspect-ratio: 1 / 1.15;
+  background: var(--card-bg);
+  border: var(--thick-border);
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--text-color);
+  box-shadow: 4px 4px 0px var(--border-color);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+/* Assign unique pastel colors to each option button */
+#root > div > button:nth-child(1) {
+  background-color: var(--color-rock); /* Batu */
+}
+#root > div > button:nth-child(2) {
+  background-color: var(--color-scissor); /* Gunting */
+}
+#root > div > button:nth-child(3) {
+  background-color: var(--color-paper); /* Kertas */
+}
+
+#root > div > button:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0px var(--border-color);
+}
+
+#root > div > button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--border-color);
+}
+
+#root > div > button h3 {
+  font-size: 2.8rem;
+  margin: 0;
+  transition: transform 0.15s ease;
+  filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));
+}
+
+#root > div > button:hover h3 {
+  transform: scale(1.15) rotate(4deg);
+}
+
+#root > div > button p {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Divider styling */
+#root > hr {
+  grid-area: divider;
+  width: 100%;
+  border: none;
+  height: 3px;
+  background-color: var(--border-color);
+  margin: 5px 0;
+}
+
+/* Results Title */
+#root > h3 {
+  grid-area: results-title;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-color);
+  letter-spacing: 1px;
+  margin: 0;
+  text-align: center;
+}
+
+/* Results Panel Cards (Player and Computer) */
+#root > p:nth-of-type(1) {
+  grid-area: player;
+  background-color: var(--color-player);
+}
+
+#root > p:nth-of-type(2) {
+  grid-area: computer;
+  background-color: var(--color-computer);
+}
+
+#root > p:nth-of-type(1),
+#root > p:nth-of-type(2) {
+  min-height: 110px;
+  border: var(--thick-border);
+  border-radius: 14px;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: pre-line;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 4px 4px 0px var(--border-color);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-color);
+  font-family: var(--font-display);
+}
+
+/* Use :first-line pseudo-element to format the "Player:" and "Computer:" header text */
+#root > p:nth-of-type(1)::first-line,
+#root > p:nth-of-type(2)::first-line {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #4b5563;
+  letter-spacing: 1px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* Winner Banner styling */
+#root > h2 {
+  grid-area: winner;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 10px 0 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--thick-border);
+  border-radius: 14px;
+  background-color: var(--color-winner);
+  box-shadow: 4px 4px 0px var(--border-color);
+  color: var(--text-color);
+  padding: 8px 24px;
+}
+
+#root > h2:empty {
+  display: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 600px) {
+  #root {
+    grid-template-areas:
+      "title"
+      "choices"
+      "divider"
+      "results-title"
+      "player"
+      "computer"
+      "winner";
+    grid-template-columns: 1fr;
+    padding: 24px;
+    margin: 12px;
+    gap: 20px;
+  }
+  
+  #root > h1 {
+    font-size: 1.8rem;
+  }
+  
+  #root > div {
+    gap: 10px;
+  }
+  
+  #root > div > button {
+    padding: 12px;
+    border-radius: 12px;
+    max-width: 100%;
+  }
+  
+  #root > div > button h3 {
+    font-size: 2.2rem;
+  }
+  
+  #root > div > button p {
+    font-size: 0.8rem;
+  }
+
+  #root > p:nth-of-type(1),
+  #root > p:nth-of-type(2) {
+    min-height: 90px;
+    padding: 12px;
+    font-size: 1.2rem;
+  }
+  
+  #root > h2 {
+    font-size: 1.4rem;
+    min-height: 48px;
+  }
+}
